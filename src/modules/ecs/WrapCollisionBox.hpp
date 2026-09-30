@@ -12,6 +12,7 @@ namespace nebula {
     static int collisionBoxConstructor(lua_State *L, const bool emptyConstructor) {
         CollisionBox *collisionBox = new CollisionBox();
         ComponentProxy *proxy = (ComponentProxy*)lua_newuserdata(L, sizeof(ComponentProxy));
+        proxy->name = "Collision Box";
         proxy->pointer = collisionBox;
         collisionBox->width = 0.0f;
         collisionBox->height = 0.0f;

@@ -1,5 +1,7 @@
 #include "Graphics.h"
 
+#include "../../../resources/fonts/MaruMonica.h"
+
 namespace nebula {
     namespace graphics {
 
@@ -49,6 +51,7 @@ bool Graphics::initialize() {
 
     //glEnable(GL_MULTISAMPLE);
 
+    defaultFont = new Font(MaruMonica_ttf, MaruMonica_ttf_len, 24);
     defaultCamera = new Camera(width, height);
     renderer = new Renderer();
     renderer->init();
@@ -67,7 +70,7 @@ void Graphics::beginScene(ecs::World* world) {
     // (state-using function) fills the color buffer with the color configured by glClearColor
     glClear(GL_DEPTH_BUFFER_BIT | GL_COLOR_BUFFER_BIT);
 
-    renderer->begin(world, defaultCamera, defaultShader);
+    renderer->begin(world, defaultCamera, defaultShader, defaultFont);
 }
 
 void Graphics::endScene() {
@@ -84,8 +87,8 @@ Texture *Graphics::newTexture(std::string path, TextureFilter filter) {
 }
 
 Font *Graphics::newFont(std::string path, uint32_t size) {
-    Font *font = new Font();
-    font->load(path, size);
+    Font *font = new Font(path, size);
+    //font->load(path, size);
     return font;
 }
 

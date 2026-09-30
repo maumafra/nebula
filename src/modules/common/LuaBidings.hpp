@@ -97,6 +97,8 @@ static void pushUserData(lua_State *L, T *objectPointer, std::string metatableNa
     proxy->pointer = objectPointer;
     //proxy->type = std::string(typeid(T).name());
     luaL_getmetatable(L, metatableName.c_str());
+    //ua_pushvalue(L, -1);
+    //ua_setfield(L, -2, "__index");
     lua_setmetatable(L, -2);
 }
 
@@ -140,6 +142,13 @@ static int w_gc(lua_State *L) {
     return 0;
 }
 
+static int w_tostring(lua_State *L) {
+    Pointer *t = (Pointer*)lua_touserdata(L, 1);
+    const char *typeName = lua_tostring(L, lua_upvalueindex(1));
+    lua_pushfstring(L, "%s: %p", typeName, t);
+    return 1;
+}
+
 static int registerType(lua_State *L, WrapType &wType) {
     ensureTypeRegistry(L);
 
@@ -147,6 +156,24 @@ static int registerType(lua_State *L, WrapType &wType) {
 
     lua_pushvalue(L, -1);
 	lua_setfield(L, -2, "__index");
+
+    lua_pushstring(L, wType.name);
+    lua_pushcclosure(L, w_tostring, 1);
+    lua_setfield(L, -2, "__tostring");
+
+    if (wType.funcs != nullptr) {
+        registerFuncs(L, wType.funcs);
+    }
+
+    lua_pop(L, 1);
+
+    return 0;
+}
+
+static int registerComponent(lua_State *L, WrapType &wType) {
+    ensureTypeRegistry(L);
+
+    luaL_newmetatable(L, wType.name);
 
     if (wType.funcs != nullptr) {
         registerFuncs(L, wType.funcs);

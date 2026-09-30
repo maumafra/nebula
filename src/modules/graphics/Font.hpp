@@ -20,16 +20,22 @@ struct Character {
 class Font {
 public:
     Font();
+    Font(const std::string &path, uint32_t fontSize);
+    Font(unsigned char* fontData, unsigned int fontDataSize, uint32_t fontSize);
     ~Font();
 
     bool load(const std::string &path, uint32_t fontSize);
 
+    bool loadFromMemory(unsigned char* fontData, unsigned int fontDataSize, uint32_t fontSize);
+
     const Character &getCharacter(char c) const;
 
-    float getLineHeight() const;
+    uint32_t getHeight() const;
+
+    uint32_t getWidth(std::string text);
 private:
     std::unordered_map<char, Character> characters;
-    float lineHeight;
+    uint32_t lineHeight;
 };
 
 } // graphics

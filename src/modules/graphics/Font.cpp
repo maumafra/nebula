@@ -9,30 +9,22 @@ namespace nebula {
 
 Font::Font() : lineHeight(0) { }
 
+Font::Font(const std::string &path, uint32_t fontSize) {
+    load(path, fontSize);
+}
+
+Font::Font(unsigned char* fontData, unsigned int fontDataSize, uint32_t fontSize) {
+    loadFromMemory(fontData, fontDataSize, fontSize);
+}
+
 Font::~Font() {
     for (auto& pair : characters) {
         delete pair.second.texture;
     }
 }
 
-bool Font::load(const std::string& path, uint32_t fontSize) {
-    FT_Library ft;
-    if (FT_Init_FreeType(&ft)) {
-        std::cout << "ERROR::GRAPHICS::FREETYPE: Could not init FreeType Library" << std::endl;
-        return false;
-    }
-
-    FT_Face face;
-    if (FT_New_Face(ft, path.c_str(), 0, &face)) {
-        std::cout << "ERROR::GRAPHICS::FREETYPE: Failed to load font" << std::endl;
-        FT_Done_FreeType(ft);
-        return false;
-    }
-
-    FT_Set_Pixel_Sizes(face, 0, fontSize);
-
-    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
-
+static std::unordered_map<char, Character> loadCharacters(FT_Face& face) {
+    std::unordered_map<char, Character> characters{};
     for (unsigned char c = 0; c < 128; c++) {
         if (FT_Load_Char(face, c, FT_LOAD_RENDER)) {
             std::cout << "ERROR::GRAPHICS::FREETYPE: Failed to load Glyph" << std::endl;
@@ -59,8 +51,8 @@ bool Font::load(const std::string& path, uint32_t fontSize) {
 
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 
         Character character = {
             texture,
@@ -70,6 +62,56 @@ bool Font::load(const std::string& path, uint32_t fontSize) {
         };
         characters.insert(std::pair<char, Character>(c, character));
     }
+    return characters;
+}
+
+bool Font::load(const std::string& path, uint32_t fontSize = 24) {
+    FT_Library ft{};
+    if (FT_Init_FreeType(&ft)) {
+        std::cout << "ERROR::GRAPHICS::FREETYPE: Could not init FreeType Library" << std::endl;
+        return false;
+    }
+
+    FT_Face face{};
+    if (FT_New_Face(ft, path.c_str(), 0, &face)) {
+        std::cout << "ERROR::GRAPHICS::FREETYPE: Failed to load font" << std::endl;
+        FT_Done_FreeType(ft);
+        return false;
+    }
+
+    FT_Set_Pixel_Sizes(face, 0, fontSize);
+
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+
+    characters = loadCharacters(face);
+
+    lineHeight = face->size->metrics.height >> 6;
+    
+    FT_Done_Face(face);
+    FT_Done_FreeType(ft);
+
+    return true;
+}
+
+bool Font::loadFromMemory(unsigned char* fontData, unsigned int fontDataSize, uint32_t fontSize = 24) {
+    FT_Library ft{};
+    if (FT_Init_FreeType(&ft)) {
+        std::cout << "ERROR::GRAPHICS::FREETYPE: Could not init FreeType Library" << std::endl;
+        return false;
+    }
+
+    FT_Face face{};
+    if (FT_New_Memory_Face(ft, fontData, fontDataSize, 0, &face)) {
+        std::cout << "ERROR::GRAPHICS::FREETYPE: Failed to load font" << std::endl;
+        FT_Done_FreeType(ft);
+        return false;
+    }
+
+    FT_Set_Pixel_Sizes(face, 0, fontSize);
+
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+
+    characters = loadCharacters(face);
 
     lineHeight = face->size->metrics.height >> 6;
     
@@ -88,8 +130,17 @@ const Character &Font::getCharacter(char c) const {
     return defaultChar;
 }
 
-float Font::getLineHeight() const {
+uint32_t Font::getHeight() const {
     return lineHeight;
+}
+
+uint32_t Font::getWidth(std::string text) {
+    uint32_t textWidth = 0;
+    for (char &c : text) {
+        const Character& ch = getCharacter(c);
+        textWidth += ch.advance >> 6;
+    }
+    return textWidth;
 }
 
 } // graphics

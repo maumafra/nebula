@@ -10,6 +10,9 @@ namespace nebula {
 
         if (strcmp(key, "texture") == 0) {
             pushUserData<graphics::Texture>(L, sprite->texture, "Texture");
+        } else if (strcmp(key, "tostring") == 0) {
+            lua_pushstring(L, proxy->name);
+            lua_pushcclosure(L, w_tostring, 1);
         } else {
             lua_pushnil(L);
         }
@@ -35,13 +38,6 @@ namespace nebula {
         return 0;
     }
 
-    static int w_spriteToString(lua_State* L) {
-        ComponentProxy *proxy = (ComponentProxy*)luaL_checkudata(L, 1, "Sprite");
-        Sprite *sprite = (Sprite*) proxy->pointer;
-        lua_pushfstring(L, "Sprite");
-        return 1;
-    }
-
     static int w_compName(lua_State *L) {
         lua_pushstring(L, "Sprite");
         return 1;
@@ -55,7 +51,6 @@ namespace nebula {
     const luaL_Reg w_spriteFuncs[] = {
         {"__index", w_spriteIndex},
         {"__newindex", w_spriteNewIndex},
-        {"__tostring", w_spriteToString},
         {0, 0}
     };
 
@@ -71,7 +66,7 @@ namespace nebula {
         wrapSprite.funcs = w_spriteFuncs;
         wrapSprite.fields = w_spriteFields;
 
-        return registerType(L, wrapSprite);
+        return registerComponent(L, wrapSprite);
     }
 } // ecs
 } // nebula

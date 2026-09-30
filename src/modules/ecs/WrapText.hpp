@@ -13,6 +13,7 @@ namespace nebula {
     static int textConstructor(lua_State *L, const bool emptyConstructor) {
         Text *text = new Text();
         ComponentProxy *proxy = (ComponentProxy*)lua_newuserdata(L, sizeof(ComponentProxy));
+        proxy->name = "Text";
         proxy->pointer = text;
         new (&text->value) std::string(); // initializing text->value
         text->font = nullptr;

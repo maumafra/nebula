@@ -12,6 +12,9 @@ namespace nebula {
             lua_pushnumber(L, pos->x);
         } else if (strcmp(key, "y") == 0) {
             lua_pushnumber(L, pos->y);
+        } else if (strcmp(key, "tostring") == 0) {
+            lua_pushstring(L, proxy->name);
+            lua_pushcclosure(L, w_tostring, 1);
         } else {
             lua_pushnil(L);
         }
@@ -55,7 +58,6 @@ namespace nebula {
     const luaL_Reg w_positionFuncs[] = {
         {"__index", w_positionIndex},
         {"__newindex", w_positionNewIndex},
-        {"__tostring", w_positionToString},
         {0, 0}
     };
 
@@ -71,7 +73,7 @@ namespace nebula {
         wrapPosition.funcs = w_positionFuncs;
         wrapPosition.fields = w_positionFields;
 
-        return registerType(L, wrapPosition);
+        return registerComponent(L, wrapPosition);
     }
 } // ecs
 } // nebula

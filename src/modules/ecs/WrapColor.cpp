@@ -16,6 +16,9 @@ namespace nebula {
             lua_pushnumber(L, color->b);
         } else if (strcmp(key, "a") == 0) {
             lua_pushnumber(L, color->a);
+        } else if (strcmp(key, "tostring") == 0) {
+            lua_pushstring(L, proxy->name);
+            lua_pushcclosure(L, w_tostring, 1);
         } else {
             lua_pushnil(L);
         }
@@ -43,13 +46,6 @@ namespace nebula {
         return 0;
     }
 
-    static int w_colorToString(lua_State* L) {
-        ComponentProxy *proxy = (ComponentProxy*)luaL_checkudata(L, 1, "Color");
-        Color *color = (Color*) proxy->pointer;
-        lua_pushfstring(L, "Color(r: %f, g: %f, b: %f, a: %f)", color->r, color->g, color->b, color->a);
-        return 1;
-    }
-
     static int w_compName(lua_State *L) {
         lua_pushstring(L, "Color");
         return 1;
@@ -63,7 +59,6 @@ namespace nebula {
     const luaL_Reg w_colorFuncs[] = {
         {"__index", w_colorIndex},
         {"__newindex", w_colorNewIndex},
-        {"__tostring", w_colorToString},
         {0, 0}
     };
 
@@ -79,7 +74,7 @@ namespace nebula {
         wrapColor.funcs = w_colorFuncs;
         wrapColor.fields = w_colorFields;
 
-        return registerType(L, wrapColor);
+        return registerComponent(L, wrapColor);
     }
 } // ecs
 } // nebula

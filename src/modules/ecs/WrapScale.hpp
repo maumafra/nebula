@@ -12,6 +12,7 @@ namespace nebula {
     static int scaleConstructor(lua_State *L, const bool emptyConstructor) {
         Scale *scale = new Scale();
         ComponentProxy *proxy = (ComponentProxy*)lua_newuserdata(L, sizeof(ComponentProxy));
+        proxy->name = "Scale";
         proxy->pointer = scale;
         scale->x = 0.0f;
         scale->y = 0.0f;

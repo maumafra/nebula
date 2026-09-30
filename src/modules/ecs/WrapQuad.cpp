@@ -12,6 +12,9 @@ namespace nebula {
             lua_pushnumber(L, quad->width);
         } else if (strcmp(key, "height") == 0) {
             lua_pushnumber(L, quad->height);
+        } else if (strcmp(key, "tostring") == 0) {
+            lua_pushstring(L, proxy->name);
+            lua_pushcclosure(L, w_tostring, 1);
         } else {
             lua_pushnil(L);
         }
@@ -35,13 +38,6 @@ namespace nebula {
         return 0;
     }
 
-    static int w_quadToString(lua_State* L) {
-        ComponentProxy *proxy = (ComponentProxy*)luaL_checkudata(L, 1, "Quad");
-        Quad *quad = (Quad*) proxy->pointer;
-        lua_pushfstring(L, "Quad(w: %f, h: %f)", quad->width, quad->height);
-        return 1;
-    }
-
     static int w_compName(lua_State *L) {
         lua_pushstring(L, "Quad");
         return 1;
@@ -55,7 +51,6 @@ namespace nebula {
     const luaL_Reg w_quadFuncs[] = {
         {"__index", w_quadIndex},
         {"__newindex", w_quadNewIndex},
-        {"__tostring", w_quadToString},
         {0, 0}
     };
 
@@ -71,7 +66,7 @@ namespace nebula {
         wrapQuad.funcs = w_quadFuncs;
         wrapQuad.fields = w_quadFields;
 
-        return registerType(L, wrapQuad);
+        return registerComponent(L, wrapQuad);
     }
 } // ecs
 } // nebula

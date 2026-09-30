@@ -13,6 +13,7 @@ namespace nebula {
     static int spriteConstructor(lua_State *L, const bool emptyConstructor) {
         Sprite *sprite = new Sprite();
         ComponentProxy *proxy = (ComponentProxy*)lua_newuserdata(L, sizeof(ComponentProxy));
+        proxy->name = "Sprite";
         proxy->pointer = sprite;
         if (emptyConstructor) {
             luaL_error(L, "You cannot initialize a Sprite Component with no arguments.");

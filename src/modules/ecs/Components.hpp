@@ -49,6 +49,7 @@ struct CollisionBox {
 struct ComponentProxy {
     nebula::ecs::EntityId entity;
     nebula::ecs::ComponentId id;
+    const char *name;
     void *pointer;
 };
 

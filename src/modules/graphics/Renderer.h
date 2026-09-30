@@ -9,6 +9,7 @@
 #include "Camera.h"
 #include "Shader.h"
 #include "Texture.h"
+#include "Font.hpp"
 
 namespace nebula {
     namespace graphics {
@@ -27,7 +28,7 @@ public:
     ~Renderer();
 
     bool init();
-    void begin(ecs::World* world, Camera* camera, Shader* shader);
+    void begin(ecs::World* world, Camera* camera, Shader* shader, Font* defaultFont);
     void end();
     void flush();
 
@@ -61,6 +62,8 @@ private:
     ecs::World* world; // TODO remove this to use ModuleRegistry
 
     Camera* camera;
+
+    Font* defaultFont;
 };
 } // graphics
 } // nebula

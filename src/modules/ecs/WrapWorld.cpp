@@ -368,6 +368,7 @@ namespace nebula {
         proxy->pointer = pointer;
         proxy->id = safeComponentId;
         proxy->entity = entId;
+        proxy->name = metadataName;
         luaL_getmetatable(L, metadataName);
         lua_setmetatable(L, -2);
 

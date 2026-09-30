@@ -12,6 +12,7 @@ namespace nebula {
     static int positionConstructor(lua_State *L, const bool emptyConstructor) {
         Position *pos = new Position();
         ComponentProxy *proxy = (ComponentProxy*)lua_newuserdata(L, sizeof(ComponentProxy));
+        proxy->name = "Position";
         proxy->pointer = pos;
         pos->x = 0.0f;
         pos->y = 0.0f;

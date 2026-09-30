@@ -3,30 +3,24 @@
 namespace nebula {
     namespace graphics {
 
-    int w_fontIndex(lua_State *L) {
+    int w_fontGetHeight(lua_State *L) {
         ObjectProxy *proxy = (ObjectProxy*)luaL_checkudata(L, 1, "Font");
         Font *font = (Font*)proxy->pointer;
-        const char *key = luaL_checkstring(L, 2);
-
-        if (strcmp(key, "lineHeight") == 0) {
-            lua_pushnumber(L, font->getLineHeight());
-        } else {
-            lua_pushnil(L);
-        }
-
+        lua_pushinteger(L, font->getHeight());
         return 1;
     }
 
-    int w_fontToString(lua_State *L) {
+    int w_fontGetWidth(lua_State *L) {
         ObjectProxy *proxy = (ObjectProxy*)luaL_checkudata(L, 1, "Font");
         Font *font = (Font*)proxy->pointer;
-        lua_pushstring(L, "Font");
+        const char *text = luaL_checkstring(L, 2);
+        lua_pushinteger(L, font->getWidth(text));
         return 1;
     }
 
     const luaL_Reg w_fontFuncs[] = {
-        {"__index", w_fontIndex},
-        {"__tostring", w_fontToString},
+        {"getHeight", w_fontGetHeight},
+        {"getWidth", w_fontGetWidth},
         {0, 0}
     };
 

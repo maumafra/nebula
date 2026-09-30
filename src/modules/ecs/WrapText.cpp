@@ -12,6 +12,9 @@ namespace nebula {
             pushUserData<graphics::Font>(L, text->font, "Font");
         } else if (strcmp(key, "value") == 0) {
             lua_pushstring(L, text->value.c_str());
+        } else if (strcmp(key, "tostring") == 0) {
+            lua_pushstring(L, proxy->name);
+            lua_pushcclosure(L, w_tostring, 1);
         } else {
             lua_pushnil(L);
         }
@@ -40,13 +43,6 @@ namespace nebula {
         return 0;
     }
 
-    static int w_textToString(lua_State* L) {
-        ComponentProxy *proxy = (ComponentProxy*)luaL_checkudata(L, 1, "Text");
-        Text *text = (Text*) proxy->pointer;
-        lua_pushfstring(L, "Text(value: %s)", text->value.c_str());
-        return 1;
-    }
-
     static int w_compName(lua_State *L) {
         lua_pushstring(L, "Text");
         return 1;
@@ -60,7 +56,6 @@ namespace nebula {
     const luaL_Reg w_textFuncs[] = {
         {"__index", w_textIndex},
         {"__newindex", w_textNewIndex},
-        {"__tostring", w_textToString},
         {0, 0}
     };
 
@@ -76,7 +71,7 @@ namespace nebula {
         wrapText.funcs = w_textFuncs;
         wrapText.fields = w_textFields;
 
-        return registerType(L, wrapText);
+        return registerComponent(L, wrapText);
     }
 } // ecs
 } // nebula

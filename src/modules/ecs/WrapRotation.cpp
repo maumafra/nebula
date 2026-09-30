@@ -10,6 +10,9 @@ namespace nebula {
 
         if (strcmp(key, "value") == 0) {
             lua_pushnumber(L, rotation->value);
+        } else if (strcmp(key, "tostring") == 0) {
+            lua_pushstring(L, proxy->name);
+            lua_pushcclosure(L, w_tostring, 1);
         } else {
             lua_pushnil(L);
         }
@@ -31,13 +34,6 @@ namespace nebula {
         return 0;
     }
 
-    static int w_rotationToString(lua_State* L) {
-        ComponentProxy *proxy = (ComponentProxy*)luaL_checkudata(L, 1, "Rotation");
-        Rotation *rotation = (Rotation*) proxy->pointer;
-        lua_pushfstring(L, "Rotation(%f)", rotation->value);
-        return 1;
-    }
-
     static int w_compName(lua_State *L) {
         lua_pushstring(L, "Rotation");
         return 1;
@@ -51,7 +47,6 @@ namespace nebula {
     const luaL_Reg w_rotationFuncs[] = {
         {"__index", w_rotationIndex},
         {"__newindex", w_rotationNewIndex},
-        {"__tostring", w_rotationToString},
         {0, 0}
     };
 
@@ -67,7 +62,7 @@ namespace nebula {
         wrapRotation.funcs = w_rotationFuncs;
         wrapRotation.fields = w_rotationFields;
 
-        return registerType(L, wrapRotation);
+        return registerComponent(L, wrapRotation);
     }
 } // ecs
 } // nebula

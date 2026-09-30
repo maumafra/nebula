@@ -43,6 +43,7 @@ public:
 private:
     Shader* defaultShader;
     Camera* defaultCamera;
+    Font* defaultFont;
     Renderer* renderer;
 
     int width, height;

@@ -88,10 +88,11 @@ bool Renderer::setupBuffers() {
     return true;
 }
 
-void Renderer::begin(ecs::World* world, Camera* camera, Shader* shader) {
+void Renderer::begin(ecs::World* world, Camera* camera, Shader* shader, Font* defaultFont) {
     this->camera = camera;
     this->world = world;
     this->shader = shader;
+    this->defaultFont = defaultFont;
     vertexCount = 0;
     indexCount = 0;
     textures.clear();
@@ -207,21 +208,25 @@ void Renderer::drawText(const std::string& text, Font* font, const glm::vec2& po
 
     float x = position.x;
     float y = position.y;
+    float capitalLetterHeight = font->getCharacter('N').size.y;
 
     for (const char& c : text) {
         const Character& ch = font->getCharacter(c);
         
         if (c == '\n') {
             x = position.x;
-            y += font->getLineHeight() * scale.y;
+            y += font->getHeight() * scale.y;
             continue;
         }
 
-        float xpos = x + ch.bearing.x * scale.x;
-        float ypos = y - (ch.bearing.y) * scale.y;
+        //float xpos = x + ch.bearing.x * scale.x;
+        //float ypos = y - (ch.bearing.y) * scale.y;
 
         float w = ch.size.x * scale.x;
         float h = ch.size.y * scale.y;
+
+        float xpos = x + ch.bearing.x * scale.x;
+        float ypos = y + ((capitalLetterHeight - ch.bearing.y) * scale.y);
 
         // render glyph
         drawQuad(
@@ -297,6 +302,9 @@ void Renderer::drawEntity(ecs::EntityId entity) {
     }
     if (world->hasComponent<Text>(entity)) {
         Text *text = world->getComponent<Text>(entity);
+        if (text->font == nullptr) {
+            text->font = defaultFont;
+        }
         drawText(
             text->value,
             text->font,

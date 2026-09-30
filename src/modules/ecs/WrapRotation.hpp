@@ -12,6 +12,7 @@ namespace nebula {
     static int rotationConstructor(lua_State *L, const bool emptyConstructor) {
         Rotation *rotation = new Rotation();
         ComponentProxy *proxy = (ComponentProxy*)lua_newuserdata(L, sizeof(ComponentProxy));
+        proxy->name = "Rotation";
         proxy->pointer = rotation;
         rotation->value = 0.0f;
         if (!emptyConstructor) {

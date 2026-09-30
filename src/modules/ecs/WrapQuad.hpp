@@ -12,6 +12,7 @@ namespace nebula {
     static int quadConstructor(lua_State *L, const bool emptyConstructor) {
         Quad *quad = new Quad();
         ComponentProxy *proxy = (ComponentProxy*)lua_newuserdata(L, sizeof(ComponentProxy));
+        proxy->name = "Quad";
         proxy->pointer = quad;
         quad->width = 0.0f;
         quad->height = 0.0f;

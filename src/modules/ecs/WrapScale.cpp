@@ -12,6 +12,9 @@ namespace nebula {
             lua_pushnumber(L, scale->x);
         } else if (strcmp(key, "y") == 0) {
             lua_pushnumber(L, scale->y);
+        } else if (strcmp(key, "tostring") == 0) {
+            lua_pushstring(L, proxy->name);
+            lua_pushcclosure(L, w_tostring, 1);
         } else {
             lua_pushnil(L);
         }
@@ -35,13 +38,6 @@ namespace nebula {
         return 0;
     }
 
-    static int w_scaleToString(lua_State* L) {
-        ComponentProxy *proxy = (ComponentProxy*)luaL_checkudata(L, 1, "Scale");
-        Scale *scale = (Scale*) proxy->pointer;
-        lua_pushfstring(L, "Scale(%f, %f)", scale->x, scale->y);
-        return 1;
-    }
-
     static int w_compName(lua_State *L) {
         lua_pushstring(L, "Scale");
         return 1;
@@ -55,7 +51,6 @@ namespace nebula {
     const luaL_Reg w_scaleFuncs[] = {
         {"__index", w_scaleIndex},
         {"__newindex", w_scaleNewIndex},
-        {"__tostring", w_scaleToString},
         {0, 0}
     };
 
@@ -71,7 +66,7 @@ namespace nebula {
         wrapScale.funcs = w_scaleFuncs;
         wrapScale.fields = w_scaleFields;
 
-        return registerType(L, wrapScale);
+        return registerComponent(L, wrapScale);
     }
 } // ecs
 } // nebula

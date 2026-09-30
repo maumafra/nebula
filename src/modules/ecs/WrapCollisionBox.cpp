@@ -16,6 +16,9 @@ namespace nebula {
             lua_pushnumber(L, collisionBox->x);
         } else if (strcmp(key, "y") == 0) {
             lua_pushnumber(L, collisionBox->y);
+        } else if (strcmp(key, "tostring") == 0) {
+            lua_pushstring(L, proxy->name);
+            lua_pushcclosure(L, w_tostring, 1);
         } else {
             lua_pushnil(L);
         }
@@ -43,13 +46,6 @@ namespace nebula {
         return 0;
     }
 
-    static int w_collisionBoxToString(lua_State* L) {
-        ComponentProxy *proxy = (ComponentProxy*)luaL_checkudata(L, 1, "CollisionBox");
-        CollisionBox *collisionBox = (CollisionBox*) proxy->pointer;
-        lua_pushfstring(L, "CollisionBox(w: %f, h: %f, x: %f, y: %f)", collisionBox->width, collisionBox->height, collisionBox->x, collisionBox->y);
-        return 1;
-    }
-
     static int w_compName(lua_State *L) {
         lua_pushstring(L, "CollisionBox");
         return 1;
@@ -63,7 +59,6 @@ namespace nebula {
     const luaL_Reg w_collisionBoxFuncs[] = {
         {"__index", w_collisionBoxIndex},
         {"__newindex", w_collisionBoxNewIndex},
-        {"__tostring", w_collisionBoxToString},
         {0, 0}
     };
 
@@ -79,7 +74,7 @@ namespace nebula {
         wrapCollisionBox.funcs = w_collisionBoxFuncs;
         wrapCollisionBox.fields = w_collisionBoxFields;
 
-        return registerType(L, wrapCollisionBox);
+        return registerComponent(L, wrapCollisionBox);
     }
 } // ecs
 } // nebula

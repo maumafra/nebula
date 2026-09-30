@@ -12,6 +12,7 @@ namespace nebula {
     static int colorConstructor(lua_State *L, const bool emptyConstructor) {
         Color *color = new Color();
         ComponentProxy *proxy = (ComponentProxy*)lua_newuserdata(L, sizeof(ComponentProxy));
+        proxy->name = "Color";
         proxy->pointer = color;
         color->r = 1.0f;
         color->g = 1.0f;
