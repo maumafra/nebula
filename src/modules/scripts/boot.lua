@@ -115,6 +115,7 @@ function nebula.run()
         end
 
         nebula.keyboard._resetKeysReleased()
+        nebula.mouse._resetButtonsState()
     end
 end
 

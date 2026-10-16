@@ -4,6 +4,7 @@
 
 #include "../common/Module.hpp"
 #include "../keyboard/Keyboard.hpp"
+#include "../mouse/Mouse.hpp"
 #include "../graphics/Graphics.h"
 #include "../window/Window.h"
 

@@ -17,6 +17,12 @@ NebulaEvent *Event::poll() {
                 keyboard->pushKeyReleased(sdlEvent.key.scancode);
                 return new NebulaEvent("keyReleased");
             }
+            case SDL_EVENT_MOUSE_BUTTON_UP:
+            case SDL_EVENT_MOUSE_BUTTON_DOWN: {
+                mouse::Mouse *mouse = ModuleRegistry::getInstance<mouse::Mouse>(MOUSE);
+                mouse->updateButtonData(sdlEvent.button.button, sdlEvent.button.down, sdlEvent.button.clicks);
+                return new NebulaEvent("mouseButton");
+            }
             case SDL_EVENT_WINDOW_RESIZED: {
                 window::Window *window = ModuleRegistry::getInstance<window::Window>(WINDOW);
                 graphics::Graphics *graphics = ModuleRegistry::getInstance<graphics::Graphics>(GRAPHICS);

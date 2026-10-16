@@ -81,6 +81,27 @@ int w_setGrabbed(lua_State *L) {
     return 0;
 }
 
+int w_isClicked(lua_State *L) {
+    const char* btnName = luaL_checkstring(L, 1);
+
+    bool clicked = mouse()->isClicked(btnName);
+    lua_pushboolean(L, clicked);
+    return 1;
+}
+
+int w_getClicks(lua_State *L) {
+    const char* btnName = luaL_checkstring(L, 1);
+
+    int clicks = mouse()->getClicks(btnName);
+    lua_pushinteger(L, clicks);
+    return 1;
+}
+
+int w_resetButtonsState(lua_State *L) {
+    mouse()->resetButtonsState();
+    return 0;
+}
+
 static const luaL_Reg functions[] = {
     {"getX", w_getX},
     {"getY", w_getY},
@@ -92,6 +113,9 @@ static const luaL_Reg functions[] = {
     {"isReleased", w_isReleased},
     {"isGrabbed", w_isGrabbed},
     {"setGrabbed", w_setGrabbed},
+    {"isClicked", w_isClicked},
+    {"getClicks", w_getClicks},
+    {"_resetButtonsState", w_resetButtonsState},
     {0, 0}
 };
 

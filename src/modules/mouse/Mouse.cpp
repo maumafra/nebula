@@ -3,7 +3,7 @@
 namespace nebula {
     namespace mouse {
 
-static std::unordered_map<std::string, int> stringSDLButtonMap = {
+static std::unordered_map<std::string, uint8_t> stringSDLButtonMap = {
     {"left", SDL_BUTTON_LEFT}, {"middle", SDL_BUTTON_MIDDLE}, {"right", SDL_BUTTON_RIGHT}, {"x1", SDL_BUTTON_X1}, {"x2", SDL_BUTTON_X1},
     {"lmb", SDL_BUTTON_LEFT},  {"mmb", SDL_BUTTON_MIDDLE},    {"rmb", SDL_BUTTON_RIGHT}
 };
@@ -57,6 +57,34 @@ void Mouse::setGrabbed(const bool grabbed) {
     window::Window *windowInstance = ModuleRegistry::getInstance<window::Window>(WINDOW);
     if (windowInstance) {
         SDL_SetWindowMouseGrab(windowInstance->getSDLWindow(), grabbed);
+    }
+}
+
+void Mouse::updateButtonData(uint8_t button, bool down, uint8_t clicks) {
+    buttonState[button] = down;
+    buttonClicks[button] = clicks;
+}
+
+bool Mouse::isClicked(const std::string &buttonName) {
+    if (stringSDLButtonMap.count(buttonName) == 0) {
+        return false;
+    }
+    uint8_t button = stringSDLButtonMap.at(buttonName);
+    return !prevFrameButtonState[button] && buttonState[button];
+}
+
+int Mouse::getClicks(const std::string &buttonName) {
+    if (stringSDLButtonMap.count(buttonName) == 0) {
+        return false;
+    }
+    uint8_t button = stringSDLButtonMap.at(buttonName);
+    return buttonClicks[button];
+}
+
+void Mouse::resetButtonsState() {
+    for (uint8_t i = 0; i < MOUSE_BUTTONS_COUNT; i++) {
+        prevFrameButtonState[i] = buttonState[i];
+        buttonState[i] = false;
     }
 }
 
