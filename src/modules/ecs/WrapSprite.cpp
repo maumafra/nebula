@@ -10,6 +10,8 @@ namespace nebula {
 
         if (strcmp(key, "texture") == 0) {
             pushUserData<graphics::Texture>(L, sprite->texture, "Texture");
+        } else if (strcmp(key, "normal") == 0) {
+            pushUserData<graphics::Texture>(L, sprite->normal, "Texture");
         } else if (strcmp(key, "tostring") == 0) {
             lua_pushstring(L, proxy->name);
             lua_pushcclosure(L, w_tostring, 1);
@@ -31,6 +33,12 @@ namespace nebula {
             }
             ObjectProxy *proxy = (ObjectProxy*)luaL_checkudata(L, 3, "Texture");
             sprite->texture = (graphics::Texture*)proxy->pointer;
+        } else if (strcmp(key, "normal") == 0) {
+            if (!checkUserData<graphics::Texture>(L, 3)) {
+                luaL_error(L, "Invalid Texture.");
+            }
+            ObjectProxy *proxy = (ObjectProxy*)luaL_checkudata(L, 3, "Texture");
+            sprite->normal = (graphics::Texture*)proxy->pointer;
         } else {
             luaL_error(L, "Invalid field: Sprite.%s", key);
         }
@@ -44,7 +52,7 @@ namespace nebula {
     }
 
     static int w_compId(lua_State *L) {
-        lua_pushinteger(L, 4);
+        lua_pushinteger(L, ComponentIds::SPRITE_ID);
         return 1;
     }
 

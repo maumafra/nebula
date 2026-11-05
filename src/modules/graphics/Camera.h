@@ -24,6 +24,7 @@ public:
     float getFarClip();
 
     glm::vec2 getPosition();
+    glm::vec2 getSize();
 
     glm::mat4 getProjection();
     glm::mat4 getView();

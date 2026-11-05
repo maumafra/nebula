@@ -44,7 +44,7 @@ namespace nebula {
     }
 
     static int w_compId(lua_State *L) {
-        lua_pushinteger(L, 3);
+        lua_pushinteger(L, ComponentIds::QUAD_ID);
         return 1;
     }
 

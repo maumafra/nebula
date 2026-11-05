@@ -49,7 +49,7 @@ namespace nebula {
     }
 
     static int w_compId(lua_State *L) {
-        lua_pushinteger(L, 5);
+        lua_pushinteger(L, ComponentIds::TEXT_ID);
         return 1;
     }
 

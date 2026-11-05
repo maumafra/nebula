@@ -1,5 +1,6 @@
 ## Nebula TODO
 
+- **Lightning.**
 - Improve Text Rendering:
     - Remove Freetype to implement own Text rendering.
     - (or) Improve Freetype usage for better customization.

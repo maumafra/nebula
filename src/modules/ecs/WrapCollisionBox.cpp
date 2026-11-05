@@ -52,7 +52,7 @@ namespace nebula {
     }
 
     static int w_compId(lua_State *L) {
-        lua_pushinteger(L, 8);
+        lua_pushinteger(L, ComponentIds::COLLISION_BOX_ID);
         return 1;
     }
 

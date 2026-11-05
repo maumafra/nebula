@@ -7,6 +7,7 @@
 #include "WrapColor.hpp"
 #include "WrapRotation.hpp"
 #include "WrapCollisionBox.hpp"
+#include "WrapLight.hpp"
 
 #include <iostream>
 namespace nebula {
@@ -23,19 +24,6 @@ namespace nebula {
     enum ComponentType {
         NEBULA_DEFINED,
         USER_DEFINED
-    };
-
-    // explicitly showing the integer values, even though it is not needed
-    enum NebulaComponents {
-        NONE = 0,
-        POSITION = 1,
-        SCALE = 2,
-        QUAD = 3,
-        SPRITE = 4,
-        TEXT = 5,
-        COLOR = 6,
-        ROTATION = 7,
-        COLLISIONBOX = 8
     };
 
     struct LuaTableRef {
@@ -72,28 +60,11 @@ namespace nebula {
     //}
 
     static bool isNebulaComponent(std::string name) {
-        if (name == "Position") {
-            return true;
+        ComponentId compId = ecs()->componentExists(name.c_str());
+        if (compId == ComponentIds::UNDEFINED_ID) {
+            return false;
         }
-        if (name == "Scale") {
-            return true;
-        }
-        if (name == "Quad") {
-            return true;
-        }
-        if (name == "Sprite") {
-            return true;
-        }
-        if (name == "Text") {
-            return true;
-        }
-        if (name == "Color") {
-            return true;
-        }
-        if (name == "Rotation") {
-            return true;
-        }
-        if (name == "CollisionBox") {
+        if (compId < ComponentIds::ComponentIds_COUNT) {
             return true;
         }
         return false;
@@ -216,29 +187,27 @@ namespace nebula {
         ComponentId componentId = lua_tointeger(L, -1);
         lua_pop(L, 2);
 
-        if (componentId == POSITION) {
+        switch (componentId) {
+        case ComponentIds::POSITION_ID:
             return positionConstructor(L, argsCount == 1);
-        }
-        if (componentId == SCALE) {
+        case ComponentIds::SCALE_ID:
             return scaleConstructor(L, argsCount == 1);
-        }
-        if (componentId == QUAD) {
+        case ComponentIds::QUAD_ID:
             return quadConstructor(L, argsCount == 1);
-        }
-        if (componentId == SPRITE) {
+        case ComponentIds::SPRITE_ID:
             return spriteConstructor(L, argsCount == 1);
-        }
-        if (componentId == TEXT) {
+        case ComponentIds::TEXT_ID:
             return textConstructor(L, argsCount == 1);
-        }
-        if (componentId == COLOR) {
+        case ComponentIds::COLOR_ID:
             return colorConstructor(L, argsCount == 1);
-        }
-        if (componentId == ROTATION) {
+        case ComponentIds::ROTATION_ID:
             return rotationConstructor(L, argsCount == 1);
-        }
-        if (componentId == COLLISIONBOX) {
+        case ComponentIds::COLLISION_BOX_ID:
             return collisionBoxConstructor(L, argsCount == 1);
+        case ComponentIds::LIGHT_ID:
+            return lightConstructor(L, argsCount == 1);
+        default:
+            break;
         }
 
         return 1;
@@ -322,30 +291,28 @@ namespace nebula {
         const char *metadataName = getLuaComponentMetadataName(L, cTabIdx);
 
         ComponentId safeComponentId = getLuaComponentId(L, cTabIdx, metadataId, metadataName);
-    
-        if (safeComponentId == POSITION) {
+
+        switch (safeComponentId) {
+        case ComponentIds::POSITION_ID:
             return addNebulaComponent<Position>(L, entId, cTabIdx, safeComponentId, metadataName);
-        }
-        if (safeComponentId == SCALE) {
+        case ComponentIds::SCALE_ID:
             return addNebulaComponent<Scale>(L, entId, cTabIdx, safeComponentId, metadataName);
-        }
-        if (safeComponentId == QUAD) {
+        case ComponentIds::QUAD_ID:
             return addNebulaComponent<Quad>(L, entId, cTabIdx, safeComponentId, metadataName);
-        }
-        if (safeComponentId == SPRITE) {
+        case ComponentIds::SPRITE_ID:
             return addNebulaComponent<Sprite>(L, entId, cTabIdx, safeComponentId, metadataName);
-        }
-        if (safeComponentId == TEXT) {
+        case ComponentIds::TEXT_ID:
             return addNebulaComponent<Text>(L, entId, cTabIdx, safeComponentId, metadataName);
-        }
-        if (safeComponentId == COLOR) {
+        case ComponentIds::COLOR_ID:
             return addNebulaComponent<Color>(L, entId, cTabIdx, safeComponentId, metadataName);
-        }
-        if (safeComponentId == ROTATION) {
+        case ComponentIds::ROTATION_ID:
             return addNebulaComponent<Rotation>(L, entId, cTabIdx, safeComponentId, metadataName);
-        }
-        if (safeComponentId == COLLISIONBOX) {
+        case ComponentIds::COLLISION_BOX_ID:
             return addNebulaComponent<CollisionBox>(L, entId, cTabIdx, safeComponentId, metadataName);
+        case ComponentIds::LIGHT_ID:
+            return addNebulaComponent<Light>(L, entId, cTabIdx, safeComponentId, metadataName);
+        default:
+            break;
         }
 
         lua_pushvalue(L, cTabIdx); // pushes the table to create a ref
@@ -388,29 +355,27 @@ namespace nebula {
             luaL_error(L, "The Component %s does not exists anymore");
         }
 
-        if (safeComponentId == POSITION) {
+        switch (safeComponentId) {
+        case ComponentIds::POSITION_ID:
             return getNebulaComponent<Position>(L, entId, safeComponentId, metadataName);
-        }
-        if (safeComponentId == SCALE) {
+        case ComponentIds::SCALE_ID:
             return getNebulaComponent<Scale>(L, entId, safeComponentId, metadataName);
-        }
-        if (safeComponentId == QUAD) {
+        case ComponentIds::QUAD_ID:
             return getNebulaComponent<Quad>(L, entId, safeComponentId, metadataName);
-        }
-        if (safeComponentId == SPRITE) {
+        case ComponentIds::SPRITE_ID:
             return getNebulaComponent<Sprite>(L, entId, safeComponentId, metadataName);
-        }
-        if (safeComponentId == TEXT) {
+        case ComponentIds::TEXT_ID:
             return getNebulaComponent<Text>(L, entId, safeComponentId, metadataName);
-        }
-        if (safeComponentId == COLOR) {
+        case ComponentIds::COLOR_ID:
             return getNebulaComponent<Color>(L, entId, safeComponentId, metadataName);
-        }
-        if (safeComponentId == ROTATION) {
+        case ComponentIds::ROTATION_ID:
             return getNebulaComponent<Rotation>(L, entId, safeComponentId, metadataName);
-        }
-        if (safeComponentId == COLLISIONBOX) {
+        case ComponentIds::COLLISION_BOX_ID:
             return getNebulaComponent<CollisionBox>(L, entId, safeComponentId, metadataName);
+        case ComponentIds::LIGHT_ID:
+            return getNebulaComponent<Light>(L, entId, safeComponentId, metadataName);
+        default:
+            break;
         }
 
         LuaTableRef* tabRef = ecs()->getComponentSafe<LuaTableRef>(entId, safeComponentId);
@@ -500,6 +465,8 @@ namespace nebula {
             luaL_error(L, "Missing parameters");
         }
         const char *compName = luaL_checkstring(L, 1);
+        // TODO Check if i can use component Id to check if the component
+        // is from Nebula
         if (isNebulaComponent(compName)) {
             if (numArgs > 1) {
                 lua_pushstring(L, compName);
@@ -673,6 +640,7 @@ namespace nebula {
         nlua_ecs_color,
         nlua_ecs_rotation,
         nlua_ecs_collisionBox,
+        nlua_ecs_light,
         0
     };
 

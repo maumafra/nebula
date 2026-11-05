@@ -77,6 +77,8 @@ add_library(nebula_ecs STATIC
     src/modules/ecs/WrapRotation.cpp
     src/modules/ecs/WrapCollisionBox.hpp
     src/modules/ecs/WrapCollisionBox.cpp
+    src/modules/ecs/WrapLight.hpp
+    src/modules/ecs/WrapLight.cpp
     src/modules/ecs/Components.hpp
 )
 target_link_libraries(nebula_ecs PUBLIC
@@ -96,6 +98,8 @@ add_library(nebula_graphics STATIC
     src/modules/graphics/Shader.h
     src/modules/graphics/Font.cpp
     src/modules/graphics/Font.hpp
+    src/modules/graphics/UBO.cpp
+    src/modules/graphics/UBO.hpp
     src/modules/graphics/WrapGraphics.cpp
     src/modules/graphics/WrapGraphics.hpp
     src/modules/graphics/WrapTexture.cpp

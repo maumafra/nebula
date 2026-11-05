@@ -3,6 +3,7 @@
 #include <glad/glad.h>
 #include <SDL3/SDL.h>
 
+#include "../data/File.hpp"
 #include "../ecs/World.hpp"
 #include "../common/Module.hpp"
 #include "Shader.h"
@@ -40,14 +41,21 @@ public:
     void setDefaultFilter(TextureFilter filter);
     TextureFilter mapFilter(std::string filterName);
 
+    void setLight(bool enabled);
+    void setAmbientLight(float r, float g, float b);
+    void setAmbientLight(float color);
 private:
     Shader* defaultShader;
+    Shader* lightShader;
+
     Camera* defaultCamera;
     Font* defaultFont;
     Renderer* renderer;
 
     int width, height;
     float bgColorR = 0.0f, bgColorG = 0.0f, bgColorB = 0.0f, bgColorA = 1.0f;
+
+    bool lightEnabled = false;
     
     void getGLVersionInfo();
     void getVertexShaderInfo();

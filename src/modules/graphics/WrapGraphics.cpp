@@ -127,6 +127,31 @@ int w_setDefaultFilter(lua_State *L) {
     return 0;
 }
 
+int w_setLight(lua_State *L) {
+    if (!lua_isboolean(L, -1)) {
+        luaL_error(L, "setLight requires a boolean parameter.");
+    }
+    bool lightEnabled = lua_toboolean(L, -1);
+    graphics()->setLight(lightEnabled);
+    return 0;
+}
+
+int w_setAmbientLight(lua_State *L) {
+    int numArgs = lua_gettop(L);
+    if (numArgs == 3) {
+        float r = (float)luaL_checknumber(L, 1);
+        float g = (float)luaL_checknumber(L, 2);
+        float b = (float)luaL_checknumber(L, 3);
+
+        graphics()->setAmbientLight(r, g, b);
+    } else if (numArgs == 1) {
+        float color = (float)luaL_checknumber(L, 1);
+        
+        graphics()->setAmbientLight(color);
+    }
+    return 0;
+}
+
 int w_beginScene(lua_State *L) {
     graphics()->beginScene(ecs());
     return 0;
@@ -146,6 +171,8 @@ static const luaL_Reg functions[] = {
     {"moveCameraTo", w_moveCameraTo},
     {"pointCameraTo", w_pointCameraTo},
     {"setDefaultFilter", w_setDefaultFilter},
+    {"setLight", w_setLight},
+    {"setAmbientLight", w_setAmbientLight},
     {"_beginScene", w_beginScene},
     {"_endScene", w_endScene},
     {0, 0}

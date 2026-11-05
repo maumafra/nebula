@@ -5,7 +5,7 @@ function nebula.setup()
 end
 
 function nebula.update(dt)
-    -- setup
+    -- update
 end
 
 function nebula.draw()

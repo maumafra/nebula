@@ -51,7 +51,7 @@ namespace nebula {
     }
 
     static int w_compId(lua_State *L) {
-        lua_pushinteger(L, 1);
+        lua_pushinteger(L, ComponentIds::POSITION_ID);
         return 1;
     }
 

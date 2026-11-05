@@ -67,6 +67,10 @@ glm::vec2 Camera::getPosition() {
     return this->position;
 }
 
+glm::vec2 Camera::getSize() {
+    return glm::vec2(width, height);
+}
+
 glm::mat4 Camera::getProjection() {
     return this->projectionMatrix;
 }

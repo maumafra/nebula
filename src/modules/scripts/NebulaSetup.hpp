@@ -30,6 +30,7 @@ namespace nebula {
         world->registerComponent<Color>("Color");
         world->registerComponent<Rotation>("Rotation");
         world->registerComponent<CollisionBox>("CollisionBox");
+        world->registerComponent<Light>("Light");
         
         window::Window *window = new window::Window();
         window->createWindow();

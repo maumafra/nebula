@@ -49,8 +49,28 @@ void Shader::use() {
     glUseProgram(id);
 }
 
-unsigned int Shader::getId() {
+uint32_t Shader::getId() {
     return id;
+}
+
+uint32_t Shader::getUniformBlockIndex(const std::string &name) {
+    GLuint result = glGetUniformBlockIndex(id, name.c_str());
+
+    if (result == GL_INVALID_INDEX) {
+        std::cerr << "ERROR::SHADER::PROGRAM::GET_UNIFORM_BLOCK_INDEX_FAILED." << std::endl;
+    }
+
+    return result;
+}
+
+void Shader::bindUniformBlockToBidingPoint(const std::string &name, const uint32_t bindingPoint) {
+    const uint32_t blockIndex = getUniformBlockIndex(name);
+
+    if (blockIndex == GL_INVALID_INDEX) {
+        std::cerr << "ERROR::SHADER::PROGRAM::BIND_UNIFORM_BLOCK_FAILED." << std::endl;
+    }
+
+    glUniformBlockBinding(id, blockIndex, bindingPoint);
 }
 
 void Shader::setBool(const std::string &name, bool value) {
@@ -61,8 +81,12 @@ void Shader::setInt(const std::string &name, int value) {
     glUniform1i(glGetUniformLocation(id, name.c_str()), value);
 }
 
+void Shader::setUInt32(const std::string &name, uint32_t value) {
+    glUniform1ui(glGetUniformLocation(id, name.c_str()), value);
+}
+
 void Shader::setFloat(const std::string &name, float value) {
-    glUniform1i(glGetUniformLocation(id, name.c_str()), value);
+    glUniform1f(glGetUniformLocation(id, name.c_str()), value);
 }
 
 void Shader::setVec2(const std::string &name, float x, float y) const { 

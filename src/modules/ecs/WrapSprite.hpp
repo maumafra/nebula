@@ -27,6 +27,12 @@ namespace nebula {
                 }
                 ObjectProxy *proxy = (ObjectProxy *)lua_touserdata(L, -1);
                 sprite->texture = (graphics::Texture*)proxy->pointer;
+            } else if (strcmp(keyName, "normal") == 0) {
+                if (!checkUserData<graphics::Texture>(L, -1)) {
+                    luaL_error(L, "Invalid Texture.");
+                }
+                ObjectProxy *proxy = (ObjectProxy *)lua_touserdata(L, -1);
+                sprite->normal = (graphics::Texture*)proxy->pointer;
             } else {
                 luaL_error(L, "Invalid field: Sprite.%s", keyName);
             }

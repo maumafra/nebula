@@ -21,6 +21,7 @@ class Texture {
 public:
     Texture();
     Texture(const char* texturePath, TextureFilter filter = LINEAR);
+    Texture(float r, float g, float b);
     ~Texture();
 
     int width, height;

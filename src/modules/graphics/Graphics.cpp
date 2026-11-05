@@ -13,6 +13,14 @@ static const char fragShaderCode[] =
 #include "../../../resources/shaders/fragShader.glsl"
 ;
 
+static const char vertexLightShaderCode[] =
+#include "../../../resources/shaders/lightVertexShader.glsl"
+;
+
+static const char fragLightShaderCode[] =
+#include "../../../resources/shaders/lightFragShader.glsl"
+;
+
 static std::unordered_map<std::string, TextureFilter> stringFilterMap = {
     {"nearest", NEAREST}, {"linear", LINEAR}
 };
@@ -43,6 +51,10 @@ bool Graphics::initialize() {
     if (!defaultShader->getId()) {
         return false;
     }
+    lightShader = new Shader(vertexLightShaderCode, fragLightShaderCode);
+    if (!lightShader->getId()) {
+        return false;
+    }
 
     glEnable(GL_TEXTURE_2D);
 
@@ -69,6 +81,11 @@ void Graphics::beginScene(ecs::World* world) {
     glClearColor(bgColorR, bgColorG, bgColorB, bgColorA);
     // (state-using function) fills the color buffer with the color configured by glClearColor
     glClear(GL_DEPTH_BUFFER_BIT | GL_COLOR_BUFFER_BIT);
+
+    if (lightEnabled) {
+        renderer->begin(world, defaultCamera, lightShader, defaultFont);
+        return;    
+    }
 
     renderer->begin(world, defaultCamera, defaultShader, defaultFont);
 }
@@ -143,6 +160,25 @@ TextureFilter Graphics::mapFilter(std::string filterName) {
         return FILTER_UNKNOWN;
     }
     return stringFilterMap.at(filterName);
+}
+
+void Graphics::setLight(bool enabled) {
+    lightEnabled = enabled;
+    if (enabled) {
+        renderer->setRenderTarget(RenderTarget::LIGHT);
+        renderer->setupLightBuffers(lightShader);
+    } else {
+        renderer->setRenderTarget(RenderTarget::DEFAULT);
+        renderer->destroyLightBuffers();
+    }
+}
+
+void Graphics::setAmbientLight(float color) {
+    setAmbientLight(color, color, color);
+}
+
+void Graphics::setAmbientLight(float r, float g, float b) {
+    renderer->setAmbientLight(r, g, b);
 }
 
 }// graphics

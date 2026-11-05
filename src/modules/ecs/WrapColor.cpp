@@ -52,7 +52,7 @@ namespace nebula {
     }
 
     static int w_compId(lua_State *L) {
-        lua_pushinteger(L, 6);
+        lua_pushinteger(L, ComponentIds::COLOR_ID);
         return 1;
     }
 
