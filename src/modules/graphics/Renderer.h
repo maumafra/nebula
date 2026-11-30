@@ -21,6 +21,7 @@ struct Vertex {
     glm::vec2 texCoord;
     float texIndex;
     float isText;
+    float rotation;
 };
 
 // alternating vec3 with float to ensure no space is wasted inside std140 layout

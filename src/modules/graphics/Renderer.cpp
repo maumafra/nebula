@@ -90,6 +90,10 @@ bool Renderer::setupBuffers() {
     glEnableVertexAttribArray(4);
     glVertexAttribPointer(4, 1, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, isText));
 
+    // Rotation (in radians)
+    glEnableVertexAttribArray(5);
+    glVertexAttribPointer(5, 1, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, rotation));
+
     for (int i = 0; i < profile.maxTextureSlots; i++) {
         glActiveTexture(GL_TEXTURE0 + i);
         glBindTexture(GL_TEXTURE_2D, 0);
@@ -263,11 +267,15 @@ void Renderer::drawQuad(
         { 0.0f, 1.0f }
     };
 
+    float radians = rotation;
+
     glm::mat4 transform = glm::mat4(1.0f);
     transform = glm::translate(transform, glm::vec3(position.x, position.y, 0.0f));
-    if (rotation > 0) {
+    if (rotation != 0) {
+        radians = glm::radians(rotation);
+
         transform = glm::translate(transform, glm::vec3(size.x * 0.5f, size.y * 0.5f, 0.0f));
-        transform = glm::rotate(transform, glm::radians(rotation), glm::vec3(0.0f, 0.0f, 1.0f));
+        transform = glm::rotate(transform, radians, glm::vec3(0.0f, 0.0f, 1.0f));
         transform = glm::translate(transform, glm::vec3(-size.x * 0.5f, -size.y * 0.5f, 0.0f));
     }
     transform = glm::scale(transform, glm::vec3(size.x, size.y, 1.0f));
@@ -280,6 +288,7 @@ void Renderer::drawQuad(
         vertices[vertexCount].texCoord = texCoords[i];
         vertices[vertexCount].texIndex = textureIndex;
         vertices[vertexCount].isText = isText ? 1.0f : 0.0f;
+        vertices[vertexCount].rotation = radians;
         vertexCount++;
     }
 
