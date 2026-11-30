@@ -19,7 +19,7 @@ static std::unordered_map<std::string, Key> stringKeyMap = {
     {"f5", Key::F5}, {"f6", Key::F6}, {"f7", Key::F7}, {"f8", Key::F8},
     {"f9", Key::F9}, {"f10", Key::F10}, {"f11", Key::F11}, {"f12", Key::F12},
 
-    {"escape", Key::ESCAPE}, {"enter", Key::ENTER}, {"space", Key::SPACE},
+    {"escape", Key::ESCAPE}, {"esc", Key::ESCAPE}, {"enter", Key::ENTER}, {"space", Key::SPACE},
     {"backspace", Key::BACKSPACE}, {"tab", Key::TAB},
 
     {"lctrl", Key::LCTRL}, {"rctrl", Key::RCTRL}, {"lalt", Key::LALT},
@@ -60,7 +60,7 @@ void Keyboard::resetKeysReleased() {
         if (keysReleased[scancode]) {
             keysReleased[scancode] = false;
         }
-    }   
+    }
 }
 
 void Keyboard::pushKeyReleased(SDL_Scancode key) {

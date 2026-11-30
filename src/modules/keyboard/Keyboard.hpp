@@ -30,7 +30,7 @@ public:
     void resetKeysReleased();
     void pushKeyReleased(SDL_Scancode key);
 private:
-    bool keysReleased[SDL_SCANCODE_COUNT];
+    bool keysReleased[SDL_SCANCODE_COUNT] = { false };
     SDL_Scancode keyToScancode(Key key);
 };
 
