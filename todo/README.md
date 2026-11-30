@@ -12,3 +12,4 @@
 - Custom Shaders.
 - Post Processing.
 - Engine Icon.
+- Option for Scale on entity's center, right now it only increases for x-positive/y-positive
