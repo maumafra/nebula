@@ -122,6 +122,10 @@ void Graphics::setBackground(float r, float g, float b, float a) {
     this->bgColorA = a;
 }
 
+Color Graphics::getBackground() {
+    return Color{bgColorR, bgColorG, bgColorB, bgColorA};
+}
+
 void Graphics::getGLVersionInfo() {
     std::cout << "Vendor: " << glGetString(GL_VENDOR) << "\n";
     std::cout << "Renderer: " << glGetString(GL_RENDERER) << "\n";

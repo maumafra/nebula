@@ -17,9 +17,17 @@ namespace nebula {
         return 1;
     }
 
+    int w_textureGetId(lua_State *L) {
+        ObjectProxy *proxy = (ObjectProxy*)luaL_checkudata(L, 1, "Texture");
+        Texture *texture = (Texture*)proxy->pointer;
+        lua_pushinteger(L, texture->getId());
+        return 1;
+    }
+
     const luaL_Reg w_textureFuncs[] = {
         {"getWidth", w_textureGetWidth},
         {"getHeight", w_textureGetHeight},
+        {"getId", w_textureGetId},
         {0, 0}
     };
 

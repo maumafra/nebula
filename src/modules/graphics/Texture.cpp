@@ -20,7 +20,7 @@ Texture::Texture(const char* texturePath, TextureFilter filter) : id(NULL) {
     data::ImageFile* textImage = new data::ImageFile(texturePath);
     textImage->read(data, width, height, nrChannels);
     if (!data) {
-        std::cout << "ERROR::TEXTURE::LOAD_TEXTURE" << "\n";
+        std::cout << "ERROR::TEXTURE::LOAD_TEXTURE " << texturePath << "\n";
     }
 
     this->width = width;

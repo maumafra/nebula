@@ -88,6 +88,16 @@ int w_setBackground(lua_State *L) {
     return 0;
 }
 
+int w_getBackground(lua_State *L) {
+    Color color = graphics()->getBackground();
+    lua_pushnumber(L, color.r);
+    lua_pushnumber(L, color.g);
+    lua_pushnumber(L, color.b);
+    lua_pushnumber(L, color.a);
+
+    return 4;
+}
+
 int w_moveCamera(lua_State *L) {
     int count = lua_gettop(L);
     float x = 0, y = 0;
@@ -167,6 +177,7 @@ static const luaL_Reg functions[] = {
     {"newTexture", w_newTexture},
     {"newFont", w_newFont},
     {"setBackground", w_setBackground},
+    {"getBackground", w_getBackground},
     {"moveCamera", w_moveCamera},
     {"moveCameraTo", w_moveCameraTo},
     {"pointCameraTo", w_pointCameraTo},

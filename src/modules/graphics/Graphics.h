@@ -37,6 +37,7 @@ public:
 
     void onWindowSizeChange(int width, int height);
     void setBackground(float r, float g, float b, float a  = 1.0f);
+    Color getBackground();
 
     void setDefaultFilter(TextureFilter filter);
     TextureFilter mapFilter(std::string filterName);
