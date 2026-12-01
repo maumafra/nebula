@@ -48,11 +48,12 @@ static RunAction runNebula(int argc, char **argv, int &mainReturn) {
         std::string gamePath;
         for (int i = 0; i < argc; ++i) {
             if (nebula::data::File::isValidPath(argv[i])) {
-                if (endsWith(argv[i], "nebula.exe")) {
+                if (endsWith(argv[i], ".exe")) {
                     lua_pushstring(L, argv[i]);
                     lua_setfield(L, -2, "_exePath");
                     nebulaExePath = argv[i];
-                    nebulaExePath.erase(nebulaExePath.size() - std::string("nebula.exe").size());
+                    size_t idxOfLastDivision = nebulaExePath.find_last_of("/");
+                    nebulaExePath.erase(idxOfLastDivision + 1);
                 } else {
                     gamePath = argv[i];
                 }
