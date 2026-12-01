@@ -70,9 +70,9 @@ bool Renderer::setupBuffers() {
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices.size() * sizeof(uint32_t), indices.data(), GL_STATIC_DRAW);
 
-    // Position
+    // Model
     glEnableVertexAttribArray(0);
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, position));
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, model));
 
     // Color
     glEnableVertexAttribArray(1);
@@ -283,7 +283,7 @@ void Renderer::drawQuad(
     // add vertices to the batch
     for (int i = 0; i < 4; i++) {
         glm::vec4 transformedPos = transform * glm::vec4(positions[i], 1.0f);
-        vertices[vertexCount].position = glm::vec3(transformedPos);
+        vertices[vertexCount].model = glm::vec3(transformedPos);
         vertices[vertexCount].color = color;
         vertices[vertexCount].texCoord = texCoords[i];
         vertices[vertexCount].texIndex = textureIndex;

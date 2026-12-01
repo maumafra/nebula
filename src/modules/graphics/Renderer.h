@@ -16,7 +16,7 @@ namespace nebula {
     namespace graphics {
 
 struct Vertex {
-    glm::vec3 position;
+    glm::vec3 model;
     glm::vec4 color;
     glm::vec2 texCoord;
     float texIndex;

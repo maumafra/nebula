@@ -16,7 +16,7 @@ in vec2 vTexCoord;
 in float vTexIndex;
 in float vIsText;
 in float vLightCount;
-in vec3 vPos;
+in vec3 vModel;
 in vec3 vAmbientLight;
 in float vRotation;
 
@@ -82,7 +82,7 @@ vec3 getLightContributions(vec4 texNormal) {
         LightSource ls = lightSources[i];
 
         // difference between the Light's Position and Frag's Position
-        vec3 delta = ls.position - vPos;
+        vec3 delta = ls.position - vModel;
 
         // distance between those two positions
         float dist = length(delta);
